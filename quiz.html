@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Identificação</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0a2a43, #0f4c75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#box {
+  background: white;
+  width: 440px;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2 {
+  color: #0f4c75;
+}
+
+img {
+  width: 100%;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 8px;
+  background: #0f4c75;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1b6ca8;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <h2 id="contador"></h2>
+  <img id="foto">
+  <div id="opcoes"></div>
+</div>
+
+<script>
+let pessoas = [
+  { nome: "Maria José Ribeiro", foto: "pessoa1.jpg" },
+  { nome: "Dra. Lisandra", foto: "pessoa2.jpg" },
+  { nome: "Enf. Ricardo", foto: "pessoa3.jpg" },
+  { nome: "Enf. Anabela", foto: "pessoa4.jpg" },
+  { nome: "Dr. Teotónio", foto: "pessoa5.jpg" },
+  { nome: "Enf. Sónia", foto: "pessoa6.jpg" },
+  { nome: "Enf. Fátima", foto: "pessoa7.jpg" },
+  { nome: "Dra Ana Teresa", foto: "pessoa8.jpg" },
+  { nome: "Dra Gabriela", foto: "pessoa9.jpg" },
+  { nome: "Dr. Diogo", foto: "pessoa10.jpg" },
+  { nome: "Dra Mafalda", foto: "pessoa11.jpg" },
+  { nome: "Maria José Teixeira", foto: "pessoa12.jpg" },
+  { nome: "Dra. Susana", foto: "pessoa13.jpg" },
+  { nome: "Armanda", foto: "pessoa14.jpg" },
+  { nome: "Dona Zilda", foto: "pessoa15.jpg" },
+  { nome: "Dra. Raquel", foto: "pessoa16.jpg" },
+  { nome: "Pedro", foto: "pessoa17.jpg" },
+  { nome: "Dra. Filipa", foto: "pessoa18.jpg" },
+  { nome: "Enf. Martinha", foto: "pessoa19.jpg" },
+  { nome: "Enf. Paulo", foto: "pessoa20.jpg" },
+  { nome: "Dona Goretta", foto: "pessoa21.jpg" },
+  { nome: "Dra. Anabela", foto: "pessoa22.jpg" },
+  { nome: "Dr. Silva e Castro", foto: "pessoa23.jpg" },
+  { nome: "Dona Helena", foto: "pessoa24.jpg" },
+  { nome: "Dona Fernanda", foto: "pessoa25.jpg" }
+];
+
+// 🔀 embaralhar ordem
+pessoas = pessoas.sort(() => Math.random() - 0.5);
+
+let indice = 0;
+let pontos = 0;
+
+function carregarPergunta() {
+  if (indice >= pessoas.length) {
+    localStorage.setItem("pontuacaoQuiz", pontos);
+    document.body.innerHTML =
+      "<h1 style='color:white;font-family:Arial'>Pontuação final: " +
+      pontos + " / " + pessoas.length + "</h1>";
+    return;
+  }
+
+  document.getElementById("contador").innerText =
+    "Pergunta " + (indice + 1) + " de " + pessoas.length;
+
+  document.getElementById("foto").src = pessoas[indice].foto;
+
+  let opcoesDiv = document.getElementById("opcoes");
+  opcoesDiv.innerHTML = "";
+
+  pessoas.slice(indice).forEach(p => {
+    let btn = document.createElement("button");
+    btn.innerText = p.nome;
+    btn.onclick = () => {
+      if (p.nome === pessoas[indice].nome) pontos++;
+      indice++;
+      carregarPergunta();
+    };
+    opcoesDiv.appendChild(btn);
+  });
+}
+
+carregarPergunta();
+</script>
+
+</body>
+</html>
